@@ -1,0 +1,68 @@
+{
+  "name": "Quiz",
+  "type": "object",
+  "properties": {
+    "subject": {
+      "type": "string",
+      "enum": [
+        "mathematics",
+        "physics",
+        "chemistry",
+        "electrical",
+        "mechanical",
+        "civil",
+        "computer_science",
+        "programming"
+      ]
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ]
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "correct_answer": {
+            "type": "string"
+          },
+          "explanation": {
+            "type": "string"
+          },
+          "topic": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "user_score": {
+      "type": "number"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "time_taken": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "subject",
+    "difficulty",
+    "questions"
+  ]
+}
